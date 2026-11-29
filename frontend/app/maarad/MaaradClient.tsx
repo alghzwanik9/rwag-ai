@@ -65,13 +65,29 @@ export default function MaaradClient() {
           </div>
 
           {/* Quick Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium text-rwaq-ink-muted hover:text-rwaq-ink hover:bg-white/5 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-rwaq-ink-muted hover:text-rwaq-ink hover:bg-white/5 transition-colors"
             >
               <span className="material-symbols-outlined text-[16px]">home</span>
               <span>الرئيسية</span>
+            </Link>
+
+            <Link
+              href="/studio2d"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-rwaq-ink-muted hover:text-rwaq-ink hover:bg-white/5 transition-colors"
+            >
+              <span className="material-symbols-outlined text-[16px]">grid_view</span>
+              <span>استوديو 2D</span>
+            </Link>
+
+            <Link
+              href="/projects"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-rwaq-ink-muted hover:text-rwaq-ink hover:bg-white/5 transition-colors"
+            >
+              <span className="material-symbols-outlined text-[16px]">folder_open</span>
+              <span>مشاريعي</span>
             </Link>
 
             <Link

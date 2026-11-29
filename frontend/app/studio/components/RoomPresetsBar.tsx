@@ -67,38 +67,38 @@ export default function RoomPresetsBar({
 
   return (
     <div
-      className="absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 rounded-2xl bg-surface/90 border border-outline-variant/60 p-1.5 shadow-2xl backdrop-blur-xl max-w-[calc(100vw-32px)] overflow-x-auto scrollbar-none transition-all duration-200"
+      className="pointer-events-auto absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 rounded-full bg-[#14171D]/92 border border-[#F7F5F0]/12 px-2 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl max-w-[calc(100vw-240px)] overflow-x-auto scrollbar-none transition-all duration-200"
       dir="rtl"
     >
       {/* Mode Switcher Tabs */}
-      <div className="flex items-center rounded-xl bg-surface-container-high/60 p-0.5 shrink-0">
+      <div className="flex items-center rounded-full bg-[#1B1F27] p-0.5 shrink-0">
         <button
           onClick={() => setTab("templates")}
-          className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
+          className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer ${
             tab === "templates"
-              ? "bg-surface text-primary shadow-xs"
-              : "text-on-surface-variant hover:text-on-surface"
+              ? "bg-[#B8864B] text-[#14171D]"
+              : "text-[#F7F5F0]/70 hover:text-[#F7F5F0]"
           }`}
         >
-          <span className="material-symbols-outlined text-[15px]">auto_awesome</span>
-          <span>تصاميم جاهزة</span>
+          <span className="material-symbols-outlined text-[14px]">auto_awesome</span>
+          <span>قوالب</span>
         </button>
         <button
           onClick={() => setTab("shapes")}
-          className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
+          className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer ${
             tab === "shapes"
-              ? "bg-surface text-primary shadow-xs"
-              : "text-on-surface-variant hover:text-on-surface"
+              ? "bg-[#B8864B] text-[#14171D]"
+              : "text-[#F7F5F0]/70 hover:text-[#F7F5F0]"
           }`}
         >
-          <span className="material-symbols-outlined text-[15px]">architecture</span>
-          <span>أشكال الغرفة</span>
+          <span className="material-symbols-outlined text-[14px]">architecture</span>
+          <span>الأشكال</span>
         </button>
       </div>
 
-      <div className="h-4 w-px bg-outline-variant/50 shrink-0 mx-0.5" />
+      <div className="h-4 w-px bg-[#F7F5F0]/15 shrink-0" />
 
-      {/* Templates Tab */}
+      {/* Templates Tab (Compact Single-Row — No Wrapping, No Overflow) */}
       {tab === "templates" ? (
         <div className="flex items-center gap-1 shrink-0">
           {PRESETS.map((p) => {
@@ -107,28 +107,17 @@ export default function RoomPresetsBar({
               <button
                 key={p.id}
                 onClick={() => onSelectPreset(p.id)}
-                className={`group flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all shrink-0 border ${
+                className={`group flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-all shrink-0 border cursor-pointer ${
                   isActive
-                    ? "bg-primary text-on-primary border-primary shadow-xs font-bold"
-                    : "bg-surface-container-low/70 hover:bg-surface-container border-transparent text-on-surface hover:border-outline-variant/40"
+                    ? "bg-[#B8864B] text-[#14171D] border-[#B8864B] font-bold"
+                    : "bg-[#1B1F27]/70 hover:bg-[#222836] border-transparent text-[#F7F5F0]/85 hover:text-[#F7F5F0]"
                 }`}
                 title={p.desc}
               >
-                <span className="material-symbols-outlined text-[16px] opacity-85">
+                <span className="material-symbols-outlined text-[15px] opacity-85">
                   {p.icon}
                 </span>
                 <span>{p.title}</span>
-                {p.badge && (
-                  <span
-                    className={`rounded-full px-1.5 py-0.2 text-[9px] font-bold ${
-                      isActive
-                        ? "bg-on-primary/20 text-on-primary"
-                        : "bg-primary/10 text-primary"
-                    }`}
-                  >
-                    {p.badge}
-                  </span>
-                )}
               </button>
             );
           })}
@@ -142,13 +131,13 @@ export default function RoomPresetsBar({
               <button
                 key={s.id}
                 onClick={() => onSelectShape(s.id)}
-                className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all shrink-0 border ${
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-all shrink-0 border cursor-pointer ${
                   isActive
-                    ? "bg-primary text-on-primary border-primary shadow-xs font-bold"
-                    : "bg-surface-container-low/70 hover:bg-surface-container border-transparent text-on-surface hover:border-outline-variant/40"
+                    ? "bg-[#B8864B] text-[#14171D] border-[#B8864B] font-bold"
+                    : "bg-[#1B1F27]/70 hover:bg-[#222836] border-transparent text-[#F7F5F0]/85 hover:text-[#F7F5F0]"
                 }`}
               >
-                <span className="material-symbols-outlined text-[16px]">
+                <span className="material-symbols-outlined text-[15px]">
                   {s.icon}
                 </span>
                 <span>{s.title}</span>
@@ -158,25 +147,25 @@ export default function RoomPresetsBar({
 
           <button
             onClick={onResetEmpty}
-            className="flex items-center gap-1 rounded-xl bg-surface-container-low/70 hover:bg-error/10 hover:text-error border border-transparent hover:border-error/30 px-2.5 py-1 text-[11px] font-semibold text-on-surface-variant transition-all shrink-0"
+            className="flex items-center gap-1 rounded-full bg-[#1B1F27]/70 hover:bg-error/15 hover:text-error border border-transparent hover:border-error/30 px-3 py-1 text-[11px] font-semibold text-[#F7F5F0]/70 transition-all shrink-0 cursor-pointer"
             title="إفراغ الغرفة والبدء بمخطط جديد تماماً"
           >
-            <span className="material-symbols-outlined text-[16px]">delete_sweep</span>
-            <span>تفريغ الغرفة</span>
+            <span className="material-symbols-outlined text-[15px]">delete_sweep</span>
+            <span>تفريغ</span>
           </button>
         </div>
       )}
 
-      <div className="h-4 w-px bg-outline-variant/50 shrink-0 mx-0.5" />
+      <div className="h-4 w-px bg-[#F7F5F0]/15 shrink-0" />
 
       {/* Inspiration References Button */}
       <button
         onClick={onOpenInspiration}
-        className="flex items-center gap-1.5 rounded-xl bg-secondary/10 hover:bg-secondary/20 border border-secondary/30 px-2.5 py-1 text-[11px] font-bold text-secondary transition-all shrink-0 shadow-xs"
+        className="flex items-center gap-1.5 rounded-full bg-[#B8864B]/15 hover:bg-[#B8864B]/25 border border-[#B8864B]/35 px-3 py-1 text-[11px] font-bold text-[#B8864B] transition-all shrink-0 cursor-pointer"
         title="استعراض مراجع الإلهام والأنماط المعمارية السعودية"
       >
-        <span className="material-symbols-outlined text-[15px]">palette</span>
-        <span>مراجع الإلهام</span>
+        <span className="material-symbols-outlined text-[14px]">palette</span>
+        <span>الإلهام</span>
       </button>
     </div>
   );

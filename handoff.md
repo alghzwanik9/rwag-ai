@@ -18,16 +18,15 @@ Key product objectives:
 ---
 
 ## 2) Current State
-* **Git Branch & Sync**: All Tracks 1–7 implemented and ready on `main` (pushed to `origin/main`).
+* **Git Branch & Sync**: All Tracks 1–8 implemented and synced on `main` (`origin/main`).
 * **Server Health & Runtime**:
-  * **Backend (FastAPI)**: Configured for `http://127.0.0.1:8000` via Uvicorn reload.
+  * **Backend (FastAPI)**: Configured for `http://127.0.0.1:8000` via Uvicorn reload (`start_rwaq.bat` / `stop_rwaq.bat`).
   * **Frontend (Next.js 16.4.6 Turbopack)**: Configured for `http://localhost:3000`.
 * **Verification Status**:
   * **Frontend TypeScript (`npx tsc --noEmit`)**: Passing — 0 errors (exit code `0`).
-  * **Frontend ESLint (Landing Narrative Modules)**: Passing — 0 errors, 0 warnings across all 11 landing files.
-  * **3D Showcase Assets**: All 11 unique `.glb` models referenced by the landing walkthrough verified present under `frontend/public/assets/` (`MISSING_GLB_COUNT=0`); itemized landing BOQ verified at `11,090 SAR`.
   * **Backend Test Suite**: 71 tests passing (`pytest tests/`).
-* **Delivered Tracks (7/7 Complete)**:
+  * **Live Visual QA (`1440×900`)**: Verified zero console/network errors, `overflowX: false` (`scrollWidth === 1440px`) across all routes, zero WebGL floor z-fighting in `/studio`, and 60fps full-bleed 8K scroll experience on `/`.
+* **Delivered Tracks (8/8 Complete)**:
   * `[x]` **Track 1**: Interior Layering & Dressing (Decorative Accessories & Styling Layer)
   * `[x]` **Track 2**: Executive BOQ & Architectural Blueprint PDF Export
   * `[x]` **Track 3**: Project Cloud Save & Shareable 3D Links
@@ -35,6 +34,7 @@ Key product objectives:
   * `[x]` **Track 5**: Studio UI/UX & Visual Polish (Header, Lighting, Toolbar & Honest AI)
   * `[x]` **Track 6**: Studio Presets Bar, Architectural Inspiration & Full-Screen Immersion
   * `[x]` **Track 7**: Cinematic Multi-Room 3D Architectural Walkthrough Landing Page
+  * `[x]` **Track 8**: Unified Dark Luxury Design System (`DESIGN.md`), Full-Bleed 60fps 8K Landing Page, Pro 3D Studio (`Scan-to-3D` + `.glb` Import), & Collapsible 2D Studio Restoration
 
 ---
 
@@ -77,6 +77,12 @@ Key product objectives:
   2. Choreographed 5-Act centripetal `CatmullRomCurve3` spline camera with damped mouse parallax, animated 3D SBC 201 walkway (`1.12m >= 0.90m`) & TV sightline (`3.95m`) overlays in Act 03, and dynamic Japandi-to-Andalusian material/lighting Style Morph in Act 04.
   3. Fixed left `Scroll Depth` gauge overlap with `"الاستوديو"` button (`top-24`), removed duplicate secondary buttons below the Act 05 pricing card, added floating `TourControls` (`"جولة تلقائية"` Auto-Tour + 5 clickable Act dots), and refined all 5-Act Arabic storytelling copy (`11,090 SAR` live BOQ, PDF BOQ & AR highlights, single bold CTA).
   4. Added `.local_projects_store.json` to `.gitignore` so local runtime test projects stay out of git history.
+* **Track 8 — Unified Dark Luxury System, Full-Bleed 60fps Landing, AI Scan-to-3D & 2D Studio Restoration**:
+  1. **Semantic Design System (`DESIGN.md`) & Unified Palette**: Standardized all routes (`/`, `/studio`, `/studio2d`, `/maarad`, `/projects`) on Deep Onyx (`#14171D`), Warm Ivory (`#F7F5F0`), Warm Brass (`#B8864B`), and SBC Emerald (`#1E6B52`) in `tailwind.config.ts` and `globals.css`.
+  2. **Critical Bug Fixes**: Fixed WebGL floor z-fighting in `RealRoom.tsx` (`y = -0.021`), fixed `11,433px` RTL horizontal overflow by mounting `PdfExportTemplate` only during active export in `Sidebar.tsx`, resolved Clerk `<UserButton />` hydration mismatch in `StudioHeader.tsx`, compacted `RoomPresetsBar.tsx` into a single-row pill dock, and fixed `TourControls.tsx` z-index/hit-testing.
+  3. **Full-Bleed 8K 60fps Landing Page (`MotionLandingPage.tsx`)**: Replaced heavy 18-GLB landing load (which caused a 10s Clerk mount timeout) with a full-viewport fixed-canvas 8K scroll experience (`stage-andalus.jpg`, `stage-blueprint.jpg`, `stage-japandi.jpg`) with zero visual clutter and instant load.
+  4. **AI Scan-to-3D & Custom `.glb` Import**: Added `backend/app/services/scan_to_3d_service.py` and `/api/v1/assets/scan-to-3d`, `/api/v1/assets/import-glb`, `/api/v1/assets/custom` routes in `routes.py`, plus 4-tab `IkeaAssetsLibrary.tsx` (`كتالوج رواق` | `مكتبتي المخصصة` | `Scan-to-3D` | `استيراد .glb`) and auto-loaded default `living-japandi` showcase room in `StudioClient.tsx`.
+  5. **2D Studio Restoration (`frontend/app/studio2d/page.tsx`)**: Built collapsible Guided Prompt & Natural Render 8K panel with Dark Luxury styling and 1-click 2D-to-3D handoff.
 
 ---
 

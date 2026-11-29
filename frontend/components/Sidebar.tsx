@@ -141,8 +141,8 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
     <>
       <div className="mb-6 px-3 flex items-center justify-between gap-2">
         <Link href="/" onClick={() => onClose?.()} className="block">
-          <h1 className="font-headline-md text-headline-md text-on-primary leading-tight font-bold">رواق</h1>
-          <p className="font-label-md text-label-md text-on-primary-container opacity-80">للتصميم الداخلي</p>
+          <h1 className="font-headline-md text-headline-md text-primary leading-tight font-bold">رواق</h1>
+          <p className="font-label-md text-label-md text-on-surface-variant opacity-90">للتصميم الداخلي</p>
         </Link>
         {isDrawer && onClose && (
           <button
@@ -201,12 +201,12 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
         <h3 className="font-label-sm text-on-primary-container uppercase mb-3">مراقبة التكاليف</h3>
         <div className="flex flex-col gap-2 mb-4">
           <div className="flex justify-between items-center">
-            <span className="text-xs text-on-primary-container">الميزانية</span>
-            <span className="font-bold text-on-primary text-sm">{formattedBudget}</span>
+            <span className="text-xs text-on-surface-variant">الميزانية</span>
+            <span className="font-bold text-on-surface text-sm">{formattedBudget}</span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-xs text-on-primary-container">التكلفة</span>
-            <span className={`font-bold text-sm ${isBudgetExceeded() ? "text-error" : "text-secondary"}`}>
+            <span className="text-xs text-on-surface-variant">التكلفة</span>
+            <span className={`font-bold text-sm ${isBudgetExceeded() ? "text-error" : "text-primary"}`}>
               {formattedTotal}
             </span>
           </div>
@@ -216,7 +216,7 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
           type="button"
           onClick={exportRoomToPDF}
           disabled={isExporting}
-          className="w-full flex items-center justify-center gap-2 bg-secondary/20 hover:bg-secondary/30 text-on-primary border border-secondary/40 py-2.5 rounded-lg font-label-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-center gap-2 bg-primary/15 hover:bg-primary/25 text-primary border border-primary/40 py-2.5 rounded-lg font-label-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {isExporting ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -262,8 +262,8 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
           </div>
         )}
         <div className="min-w-0">
-          <p className="font-label-sm text-label-sm text-on-primary truncate">{user?.fullName || "مصمم رواق"}</p>
-          <p className="text-[10px] text-on-primary-container">مصمم رئيسي</p>
+          <p className="font-label-sm text-label-sm text-on-surface truncate">{user?.fullName || "مصمم رواق"}</p>
+          <p className="text-[10px] text-on-surface-variant">مصمم رئيسي</p>
         </div>
       </div>
     </>
@@ -291,8 +291,8 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
         </div>
       )}
 
-      {/* Single hidden PDF export template */}
-      {isMounted && (
+      {/* Single hidden PDF export template (mounted only while exporting to avoid RTL overflow & a11y pollution) */}
+      {isMounted && isExporting && (
         <PdfExportTemplate
           designerName={user?.fullName || "مصمم رواق"}
           quoteNumber={quoteNumber}

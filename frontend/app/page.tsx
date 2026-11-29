@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import NarrativePage from '@/components/landing/narrative/NarrativePage';
+import MotionLandingPage from '@/components/landing/MotionLandingPage';
 
 export const metadata: Metadata = {
-  title: 'رواق | جولة معمارية ثلاثية الأبعاد وتصميم داخلي بذكاء الوكلاء',
+  title: 'رواق | تصميم داخلي معماري بذكاء الوكلاء',
   description:
-    'من وصفك بالعربية أو مخططك ثنائي الأبعاد إلى استوديو 3D فيزيائي مدقق وفق كود البناء السعودي SBC 201، ورندرة عصبية 1:1، وجدول كميات فوري بالريال السعودي ومعاينة AR.',
+    'من وصفك بالعربية أو مخططك ثنائي الأبعاد إلى استوديو 3D فيزيائي مدقق وفق كود البناء السعودي SBC 201، ورندرة عصبية 8K، وجدول كميات فوري بالريال السعودي ومعاينة AR.',
   keywords: [
     'تصميم داخلي',
     'ذكاء اصطناعي',
@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     'السعودية',
   ],
   openGraph: {
-    title: 'رواق — صمّم مساحتك المعمارية بذكاء الوكلاء',
+    title: 'رواق — صمّم مساحتك المعمارية بالضوء والذكاء',
     description:
-      'جولة معمارية ثلاثية الأبعاد من الوصف العربي ومخطط 2D إلى تدقيق SBC 201 وتسعير فوري بالريال السعودي ومعاينة AR.',
+      'جولة معمارية 8K فائقة الخفة من الوصف العربي ومخطط 2D إلى تدقيق SBC 201 وتسعير فوري بالريال السعودي ومعاينة AR.',
     locale: 'ar_SA',
     type: 'website',
   },
 };
 
 export default function LandingPage() {
-  return <NarrativePage />;
+  return <MotionLandingPage />;
 }

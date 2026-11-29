@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 
 # Root directory of the repository
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+ROOT_DIR = BASE_DIR
 
 # Load .env file from root
 dotenv_path = BASE_DIR / ".env"

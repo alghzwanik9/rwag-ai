@@ -41,13 +41,13 @@ import ExecutivePdfTemplate, { BOQItemRow, ExecutivePdfTemplateProps } from "@/c
 
 const AMBIENT_PRESETS = {
   morning: {
-    bg: new THREE.Color('#EDEAE4'),
+    bg: new THREE.Color('#141821'),
     ambientColor: new THREE.Color('#FFF8EB'),
-    ambientIntensity: 0.85,
+    ambientIntensity: 0.9,
     dirColor: new THREE.Color('#FFF5E6'),
-    dirIntensity: 1.8,
+    dirIntensity: 1.75,
     dirPos: new THREE.Vector3(7, 11, 6),
-    fogColor: new THREE.Color('#EDEAE4'),
+    fogColor: new THREE.Color('#141821'),
   },
   rainy: {
     bg: new THREE.Color('#CBD5E1'),
@@ -769,6 +769,18 @@ export default function StudioClient() {
     presetLoadedRef.current = presetParam;
     applyMaaradPreset(presetParam);
   }, [presetParam, applyMaaradPreset]);
+
+  // Auto-load a curated default showcase room on fresh /studio visit so it never opens empty
+  const defaultRoomLoadedRef = useRef(false);
+  useEffect(() => {
+    if (defaultRoomLoadedRef.current) return;
+    if (presetParam || shareParam || projectParam || promptParam) return;
+    defaultRoomLoadedRef.current = true;
+    const currentItems = useSceneStore.getState().sceneItems;
+    if (currentItems.length === 0) {
+      applyMaaradPreset("living-japandi");
+    }
+  }, [presetParam, shareParam, projectParam, promptParam, applyMaaradPreset]);
 
   // Auto-load public shared 3D project (/studio?share=...)
   useEffect(() => {
@@ -1671,7 +1683,7 @@ export default function StudioClient() {
                 gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace, preserveDrawingBuffer: true }}
                 camera={{ position: [3.2, 2.1, 3.6], fov: 42 }}
               >
-                <color attach="background" args={['#EDEAE4']} />
+                <color attach="background" args={['#141821']} />
 
                 <SnapshotManager />
                 <AmbientController />
@@ -1887,13 +1899,13 @@ export default function StudioClient() {
                 onClick={() => setIsChatbotOpen(true)}
                 aria-label="فتح المساعد الذكي"
                 title="فتح المساعد الذكي للمحادثة وإضافة الأثاث"
-                className={`absolute bottom-8 left-8 ${Z.sceneToolbar} z-30 flex items-center gap-2.5 rounded-full border border-secondary/40 bg-surface/90 px-4 py-2.5 text-xs font-bold text-on-surface shadow-[0_10px_28px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-all hover:bg-secondary hover:text-on-secondary active:scale-95 group`}
+                className={`absolute bottom-6 right-6 ${Z.sceneToolbar} z-30 flex items-center gap-2.5 rounded-full border border-primary/40 bg-surface/95 px-4 py-2.5 text-xs font-bold text-on-surface shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all hover:bg-primary hover:text-on-primary active:scale-95 group cursor-pointer`}
               >
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary group-hover:bg-on-secondary"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary group-hover:bg-on-primary"></span>
                 </span>
-                <span className="material-symbols-outlined text-[19px] text-secondary group-hover:text-on-secondary transition-colors">
+                <span className="material-symbols-outlined text-[19px] text-primary group-hover:text-on-primary transition-colors">
                   smart_toy
                 </span>
                 <span>المساعد الذكي</span>
@@ -2073,13 +2085,15 @@ export default function StudioClient() {
 
 
         {/* ── Transition Overlay ── */}
-        <div className={`fixed inset-0 ${Z.notification} pointer-events-none transition-opacity duration-700 ${isTransitioning ? "opacity-100" : "opacity-0"}`}>
-          <div className="absolute inset-0 bg-linear-to-b from-primary/40 via-surface/60 to-surface/80 backdrop-blur-sm" />
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-4">
-            <div className="w-12 h-12 rounded-full border-4 border-primary/30 border-t-primary animate-spin" />
-            <p className="text-on-surface font-bold text-sm animate-pulse">جاري تجهيز الغرفة...</p>
+        {isTransitioning && (
+          <div className={`fixed inset-0 ${Z.notification} pointer-events-none transition-opacity duration-500 opacity-100`}>
+            <div className="absolute inset-0 bg-linear-to-b from-primary/40 via-surface/60 to-surface/80 backdrop-blur-sm" />
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-4">
+              <div className="w-12 h-12 rounded-full border-4 border-primary/30 border-t-primary animate-spin" />
+              <p className="text-on-surface font-bold text-sm animate-pulse">جاري تجهيز الغرفة...</p>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* ── تنبيه: الخادم غير متاح ──
              لا يُخفى هذا الخطأ خلف بيانات تجريبية: الكتالوج يبقى فارغاً حتى

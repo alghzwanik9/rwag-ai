@@ -36,6 +36,12 @@ from backend.app.services.ai_service import (
 )
 from backend.app.services.scraper_service import get_ingestion_pipeline
 from backend.app.services.image_gen_service import generate_studio_image, render_photorealistic_from_3d
+from backend.app.services.scan_to_3d_service import (
+    list_custom_assets,
+    scan_image_to_3d,
+    import_custom_glb,
+    delete_custom_asset,
+)
 
 
 
@@ -79,6 +85,75 @@ async def get_assets():
     """Return the furniture asset catalog from LanceDB."""
     records = ingestion_pipeline.get_all()
     return {"items": records, "assets": records, "total": len(records)}
+
+
+@router.get("/api/v1/assets/custom")
+async def get_custom_assets():
+    """Return designer's custom & AI-scanned 3D assets."""
+    items = list_custom_assets()
+    return {"status": "success", "items": items, "total": len(items)}
+
+
+@router.post("/api/v1/assets/scan-to-3d")
+async def scan_to_3d_endpoint(
+    image: UploadFile = File(...),
+    name_hint: str = Form(""),
+    price: int = Form(0),
+):
+    """Scan a furniture photo or design image into a calibrated 3D Studio asset."""
+    image_bytes = await image.read()
+    if not image_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded image is empty.")
+    try:
+        asset = await scan_image_to_3d(
+            image_bytes=image_bytes,
+            mime_type=image.content_type or "image/jpeg",
+            name_hint=name_hint.strip() or None,
+            price_override=price if price > 0 else None,
+        )
+        return {"status": "success", "asset": asset}
+    except Exception as exc:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+@router.post("/api/v1/assets/import-glb")
+async def import_glb_endpoint(
+    model: UploadFile = File(...),
+    name: str = Form(""),
+    category: str = Form("sofas & armchairs"),
+    price: int = Form(1500),
+    width_mm: int = Form(1200),
+    height_mm: int = Form(800),
+    depth_mm: int = Form(800),
+):
+    """Import a ready .glb/.gltf 3D model into the designer's custom library."""
+    file_bytes = await model.read()
+    if not file_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded 3D file is empty.")
+    filename = model.filename or "model.glb"
+    if not filename.lower().endswith((".glb", ".gltf")):
+        raise HTTPException(status_code=400, detail="Only .glb or .gltf files are supported.")
+    asset = import_custom_glb(
+        file_bytes=file_bytes,
+        original_filename=filename,
+        name=name.strip() or None,
+        category=category,
+        price=price,
+        width_mm=width_mm,
+        height_mm=height_mm,
+        depth_mm=depth_mm,
+    )
+    return {"status": "success", "asset": asset}
+
+
+@router.delete("/api/v1/assets/custom/{asset_id}")
+async def remove_custom_asset(asset_id: str):
+    """Delete a custom/scanned asset from the designer's library."""
+    removed = delete_custom_asset(asset_id)
+    if not removed:
+        raise HTTPException(status_code=404, detail="Custom asset not found.")
+    return {"status": "success", "deleted": asset_id}
 
 @router.get("/api/v1/ikea-catalog")
 async def get_ikea_catalog(limit: int = 200):

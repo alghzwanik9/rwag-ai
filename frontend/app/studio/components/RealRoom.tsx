@@ -248,7 +248,7 @@ export default function RealRoom() {
     <group>
       {/* ── Studio Ground Pedestal (Clean Minimalist Floor Trim) ── */}
       <mesh
-        position={[isCorridor ? corridorCenterX / 2 : roomXOffset, -0.015, 0]}
+        position={[isCorridor ? corridorCenterX / 2 : roomXOffset, -0.021, 0]}
         receiveShadow
       >
         <boxGeometry

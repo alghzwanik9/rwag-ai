@@ -36,7 +36,12 @@ export default function StudioHeader({
 }: StudioHeaderProps) {
   const pathname = usePathname();
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -257,7 +262,13 @@ export default function StudioHeader({
 
         <div className="mx-0.5 sm:mx-1 h-5 w-px bg-outline-variant/60" />
 
-        <UserButton appearance={{ elements: { userButtonAvatarBox: "w-7 h-7 sm:w-8 sm:h-8 shadow-xs" } }} />
+        <div className="flex h-8 w-8 items-center justify-center shrink-0">
+          {isMounted ? (
+            <UserButton appearance={{ elements: { userButtonAvatarBox: "w-7 h-7 sm:w-8 sm:h-8 shadow-xs" } }} />
+          ) : (
+            <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-surface-container-high border border-outline-variant/40" />
+          )}
+        </div>
       </div>
     </header>
   );

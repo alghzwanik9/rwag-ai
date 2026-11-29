@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "dev": "start_rwaq.bat",
+    "stop": "stop_rwaq.bat"
+  },
   "devDependencies": {
     "eslint": "^10.4.1"
   }

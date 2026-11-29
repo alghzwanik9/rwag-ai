@@ -17,41 +17,52 @@ function Money({ value }: { value: number }) {
 /** Fixed top navigation bar with protective top gradient scrim. */
 function LandingHeader() {
   return (
-    <header className="pointer-events-auto fixed inset-x-0 top-0 z-40 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-b from-ink/90 via-ink/55 to-transparent px-6 py-4 sm:px-12 lg:px-20">
+    <header className="pointer-events-auto fixed inset-x-0 top-0 z-40 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-b from-[#14171D]/95 via-[#14171D]/65 to-transparent px-6 py-4 sm:px-12 lg:px-20">
       <Link
         href="/"
-        className="inline-flex items-baseline gap-2.5 text-chalk transition-opacity hover:opacity-90"
+        data-cursor="90"
+        className="inline-flex items-baseline gap-2.5 text-[#F7F5F0] transition-opacity hover:opacity-90"
       >
-        <span className="font-kufi text-lg font-bold tracking-tight">رواق</span>
-        <span dir="ltr" className="font-plex-mono text-[10px] tracking-[0.26em] text-brass">
+        <span className="font-kufi text-lg font-bold tracking-tight text-[#B8864B]">رِواق</span>
+        <span dir="ltr" className="font-plex-mono text-[10px] tracking-[0.26em] text-[#F7F5F0]/75">
           RWAQ AI
         </span>
       </Link>
       <nav aria-label="التنقل الرئيسي" className="flex flex-wrap items-center gap-2 sm:gap-3">
         <Link
+          href="/studio2d"
+          data-cursor="60"
+          className="rounded-pill border border-[#F7F5F0]/15 bg-[#14171D]/80 px-3.5 py-1.5 font-plex-arabic text-xs font-medium text-[#F7F5F0]/80 backdrop-blur-md transition-colors hover:border-[#B8864B]/70 hover:text-[#F7F5F0] sm:px-4 sm:py-2 sm:text-sm"
+        >
+          استوديو 2D
+        </Link>
+        <Link
           href="/maarad"
-          className="rounded-pill border border-slate/30 bg-ink/75 px-3.5 py-1.5 font-plex-arabic text-xs font-medium text-sand backdrop-blur-md transition-colors hover:border-brass/60 hover:text-chalk sm:px-4 sm:py-2 sm:text-sm"
+          data-cursor="60"
+          className="rounded-pill border border-[#F7F5F0]/15 bg-[#14171D]/80 px-3.5 py-1.5 font-plex-arabic text-xs font-medium text-[#F7F5F0]/80 backdrop-blur-md transition-colors hover:border-[#B8864B]/70 hover:text-[#F7F5F0] sm:px-4 sm:py-2 sm:text-sm"
         >
           معرض الغرف
         </Link>
         <Link
           href="/library"
-          className="rounded-pill border border-slate/30 bg-ink/75 px-3.5 py-1.5 font-plex-arabic text-xs font-medium text-sand backdrop-blur-md transition-colors hover:border-brass/60 hover:text-chalk sm:px-4 sm:py-2 sm:text-sm"
+          data-cursor="60"
+          className="hidden sm:inline-flex rounded-pill border border-[#F7F5F0]/15 bg-[#14171D]/80 px-3.5 py-1.5 font-plex-arabic text-xs font-medium text-[#F7F5F0]/80 backdrop-blur-md transition-colors hover:border-[#B8864B]/70 hover:text-[#F7F5F0] sm:px-4 sm:py-2 sm:text-sm"
         >
           المعايير المعمارية
         </Link>
         <Link
           href={CTA.primaryHref}
-          className="rounded-pill border border-brass/55 bg-brass/15 px-3.5 py-1.5 font-plex-arabic text-xs font-medium text-brass backdrop-blur-md transition-colors hover:bg-brass hover:text-ink sm:px-4 sm:py-2 sm:text-sm"
+          data-cursor="72"
+          className="rounded-pill border border-[#B8864B]/65 bg-[#B8864B] px-3.5 py-1.5 font-plex-arabic text-xs font-semibold text-[#14171D] backdrop-blur-md transition-all hover:opacity-90 sm:px-4 sm:py-2 sm:text-sm"
         >
-          الاستوديو
+          الاستوديو 3D
         </Link>
       </nav>
     </header>
   );
 }
 
-/** Act 03 Engineering & Saudi Building Code certification overlay panel. */
+/** Act 03 Engineering & Saudi Building Code certification overlay panel (#1E6B52 Emerald). */
 function SbcCertifiedBadge() {
   const checks = [
     { label: 'ممر الحركة الرئيسي', value: '1.12m >= 0.90m' },
@@ -60,24 +71,24 @@ function SbcCertifiedBadge() {
   ];
 
   return (
-    <div className="mt-5 rounded-lg border border-emerald-400/35 bg-ink/85 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md">
-      <div className="flex items-center justify-between gap-2 border-b border-emerald-400/20 pb-2.5">
-        <span className="inline-flex items-center gap-2 font-plex-arabic text-xs font-semibold text-emerald-300">
-          <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+    <div className="mt-5 rounded-lg border border-[#1E6B52]/70 bg-[#14171D]/90 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md">
+      <div className="flex items-center justify-between gap-2 border-b border-[#1E6B52]/35 pb-2.5">
+        <span className="inline-flex items-center gap-2 font-plex-arabic text-xs font-semibold text-[#F7F5F0]">
+          <ShieldCheck className="h-4 w-4 text-[#1E6B52]" aria-hidden="true" />
           معتمد هندسياً — SBC 201 &amp; Neufert
         </span>
         <span
           dir="ltr"
-          className="rounded-sm bg-emerald-400/15 px-2 py-0.5 font-plex-mono text-[10px] font-medium tracking-wider text-emerald-300"
+          className="rounded-sm bg-[#1E6B52]/25 border border-[#1E6B52]/60 px-2 py-0.5 font-plex-mono text-[10px] font-semibold tracking-wider text-[#F7F5F0]"
         >
-          VERIFIED
+          SBC VERIFIED
         </span>
       </div>
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
         {checks.map((item) => (
           <div
             key={item.label}
-            className="rounded border border-slate/20 bg-night/75 px-2.5 py-2"
+            className="rounded border border-[#1E6B52]/30 bg-[#1E6B52]/10 px-2.5 py-2"
           >
             <span className="block font-plex-arabic text-[11px] text-slate">{item.label}</span>
             <span
@@ -142,20 +153,26 @@ function ActSection({
       <div
         className={`w-full ${
           isHero
-            ? 'max-w-xl pt-12 sm:pt-8'
-            : 'max-w-lg rounded-xl border border-slate/20 bg-ink/78 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.48)] backdrop-blur-md sm:p-7 md:ms-auto lg:me-16'
+            ? 'max-w-xl rounded-2xl border border-[#B8864B]/30 bg-[#14171D]/82 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-md sm:p-8'
+            : 'max-w-lg rounded-xl border border-[#F7F5F0]/12 bg-[#14171D]/84 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-7 md:ms-auto lg:me-16'
         }`}
       >
-        <p dir="ltr" className="mb-3 text-end font-plex-mono text-[11px] tracking-[0.26em] text-brass">
+        <p dir="ltr" className="mb-3 text-end font-plex-mono text-[11px] tracking-[0.26em] text-[#B8864B]">
           {act.tag}
         </p>
 
         <Heading
-          className={`font-kufi font-bold leading-snug text-chalk ${
+          className={`font-kufi font-bold leading-snug text-[#F7F5F0] ${
             isHero ? 'text-3xl sm:text-5xl lg:text-[3.35rem] lg:leading-[1.22]' : 'text-2xl sm:text-3xl'
           }`}
         >
-          {act.titleAr}
+          {isHero ? (
+            <>
+              صمّم <span className="rwaq-text-outline">مساحتك</span> المعمارية بذكاء الوكلاء
+            </>
+          ) : (
+            act.titleAr
+          )}
         </Heading>
 
         <p
@@ -351,6 +368,47 @@ export default function CopyLayer({
           />
         ),
       )}
+
+      {/* Archviz-Studio (LITHO) Infinite Architectural Marquee + 4-Column Craft Strip */}
+      <section className="pointer-events-auto border-t border-[#F7F5F0]/10 bg-[#14171D]/92 py-16 pb-28 backdrop-blur-xl">
+        <div className="overflow-hidden border-y border-[#F7F5F0]/10 py-5">
+          <div className="rwaq-marquee-track items-center gap-10 font-kufi text-3xl font-bold sm:text-5xl">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex shrink-0 items-center gap-10">
+                <span className="text-[#F7F5F0]">تصميم معماري بالضوء</span>
+                <span className="rwaq-text-outline">كود البناء السعودي SBC 201</span>
+                <span className="text-[#B8864B]">استوديو 3D فيزيائي</span>
+                <span className="rwaq-text-outline">رندرة 8K • Scan-to-3D</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-8 px-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { title: 'التخطيط والمفهوم', items: ['تحليل الوصف العربي', 'قراءة مخططات 2D', 'توزيع فراغي ذكي'] },
+            { title: 'الإظهار والرندرة', items: ['رندرة عصبية 8K', 'تحوّل الطرز 1:1', 'إضاءة معمارية 3000K'] },
+            { title: 'استوديو 3D المحترف', items: ['مسح الأثاث Scan-to-3D', 'استيراد نماذج .glb', 'معاينة الواقع المعزز AR'] },
+            { title: 'التدقيق والتسليم', items: ['اعتماد SBC 201 ≥ 0.90م', 'جدول كميات بالريال SAR', 'تقرير PDF تنفيذي 15% VAT'] },
+          ].map((col) => (
+            <div key={col.title}>
+              <h3 className="mb-4 border-b border-[#B8864B]/45 pb-2.5 font-kufi text-lg font-bold text-[#F7F5F0]">
+                {col.title}
+              </h3>
+              <ul className="space-y-1.5">
+                {col.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rwaq-wipe-item cursor-pointer rounded px-1 py-1.5 font-plex-arabic text-sm text-[#F7F5F0]/75"
+                  >
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

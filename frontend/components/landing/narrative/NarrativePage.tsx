@@ -88,6 +88,38 @@ export default function NarrativePage() {
   const [webglFailed, setWebglFailed] = useState(false);
   const [isAutoTour, setIsAutoTour] = useState(false);
   const [activeActIndex, setActiveActIndex] = useState(0);
+  const [introProgress, setIntroProgress] = useState(0);
+  const [introDone, setIntroDone] = useState(false);
+  const cursorRef = useRef<HTMLDivElement | null>(null);
+
+  // Archviz-Studio (LITHO) rapid percentage intro loader
+  useEffect(() => {
+    let pct = 0;
+    const timer = window.setInterval(() => {
+      pct = Math.min(100, pct + 25);
+      setIntroProgress(pct);
+      if (pct >= 100) {
+        window.clearInterval(timer);
+        window.setTimeout(() => setIntroDone(true), 220);
+      }
+    }, 90);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  // Archviz-Studio 16px difference-blend cursor dot (desktop only)
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const el = cursorRef.current;
+      if (!el) return;
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      const target = (e.target as HTMLElement | null)?.closest('[data-cursor]');
+      const size = target ? Number(target.getAttribute('data-cursor')) || 48 : 16;
+      el.style.width = `${Math.min(size, 64)}px`;
+      el.style.height = `${Math.min(size, 64)}px`;
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, []);
 
   const scrollEl = useRef<HTMLDivElement | null>(null);
   const depthText = useRef<HTMLSpanElement | null>(null);
@@ -257,17 +289,35 @@ export default function NarrativePage() {
   const splinePath = compact ? MOBILE_SPLINE : DESKTOP_SPLINE;
 
   return (
-    <div className="relative h-[100svh] w-full overflow-hidden bg-ink">
+    <div className="rwaq-grain relative h-[100svh] w-full overflow-hidden bg-[#14171D]">
+      {/* Archviz-Studio (LITHO) rapid percentage preloader */}
+      {!introDone && (
+        <div className="pointer-events-none fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#14171D] text-[#F7F5F0] transition-opacity duration-500">
+          <div className="flex items-baseline gap-3">
+            <span className="font-kufi text-2xl font-bold tracking-wider text-[#B8864B]">رِواق</span>
+            <span dir="ltr" className="font-plex-mono text-lg tracking-[0.25em] text-[#F7F5F0]">
+              {introProgress}%
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* Archviz-Studio difference-blend cursor dot (desktop) */}
+      <div
+        ref={cursorRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[80] hidden h-4 w-4 rounded-full bg-[#F7F5F0] mix-blend-difference transition-[width,height] duration-200 lg:block"
+        style={{ transform: 'translate3d(-40px, -40px, 0)' }}
+      />
+
+      {/* Garden Atrium moody dark architectural vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-10 bg-[radial-gradient(circle_at_50%_40%,transparent_45%,rgba(20,23,29,0.72)_100%)]"
+      />
+
       {/* Left architectural scroll depth gauge (top-24 offset prevents header overlap) */}
       <DimensionRail hud={hud} />
-
-      {/* Interactive Auto-Tour toggle + 5-Act clickable progress dots */}
-      <TourControls
-        activeActIndex={activeActIndex}
-        isAutoTour={isAutoTour}
-        onToggleAutoTour={handleToggleAutoTour}
-        onSelectAct={handleSelectAct}
-      />
 
       {/* Native scroll container driving the 5-Act 3D spline camera directly */}
       <div
@@ -281,6 +331,14 @@ export default function NarrativePage() {
         />
       </div>
 
+      {/* Rendered AFTER scrollEl at z-50 so Act buttons & Auto-Tour are always clickable */}
+      <TourControls
+        activeActIndex={activeActIndex}
+        isAutoTour={isAutoTour}
+        onToggleAutoTour={handleToggleAutoTour}
+        onSelectAct={handleSelectAct}
+      />
+
       <ErrorBoundary fallback={<StaticFallback />} onError={handleWebglFailed}>
         <Canvas
           shadows="percentage"
@@ -288,8 +346,8 @@ export default function NarrativePage() {
           camera={{ fov: compact ? 50 : 42, near: 0.1, far: 80 }}
           onCreated={handleCanvasCreated}
         >
-          <color attach="background" args={['#0A1220']} />
-          <fog attach="fog" args={['#0A1220', 14, 38]} />
+          <color attach="background" args={['#14171D']} />
+          <fog attach="fog" args={['#14171D', 14, 38]} />
           <Scene
             ranges={ACT_RANGES}
             splinePath={splinePath}
